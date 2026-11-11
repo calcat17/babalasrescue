@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Babalas UK – New Year's Resolutions carousel</title>
+<style>
+  @font-face { font-family: "Jost"; font-weight: 500; src: url("assets/fonts/jost-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Jost"; font-weight: 700; src: url("assets/fonts/jost-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Jost"; font-weight: 800; src: url("assets/fonts/jost-latin-800-normal.woff2") format("woff2"); }
+
+  :root {
+    --blue: #00ACEF;
+    --yellow: #FDEF12;
+    --pink: #F7009F;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; font-family: "Jost", sans-serif; }
+
+  .slide {
+    width: 1600px; height: 2000px;
+    background: var(--blue);
+    color: var(--yellow);
+    position: relative;
+    overflow: hidden;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 0 180px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .t   { font-size: 168px; line-height: 1.08; }
+  .sm  { font-size: 128px; line-height: 1.1; }
+  .xs  { font-size: 64px;  line-height: 1.25; font-weight: 500; }
+  .xl  { font-size: 250px; line-height: 1; }
+  .pink { color: var(--pink); }
+  .center { align-items: center; text-align: center; }
+
+  /* struck-through resolution */
+  .strike { position: relative; display: inline-block; }
+  .strike::after {
+    content: ""; position: absolute; left: -3%; right: -3%; top: 52%;
+    height: 13px; background: var(--pink); border-radius: 8px;
+    transform: rotate(-2.5deg);
+  }
+
+  /* meme photo card */
+  .card {
+    align-self: center;
+    background: #fff; padding: 22px 22px 22px;
+    box-shadow: 0 30px 60px rgba(0,40,80,.28);
+    margin: 70px 0 80px;
+  }
+  .card img { display: block; width: 860px; height: 860px; object-fit: cover; }
+  .card.l { transform: rotate(-3deg); }
+  .card.r { transform: rotate(2.5deg); }
+  .card.sq img { width: 820px; height: 820px; }
+
+  /* checklist */
+  .list { list-style: none; margin-top: 70px; }
+  .list li { font-size: 112px; line-height: 1.5; display: flex; align-items: center; gap: 44px; }
+  .box { width: 84px; height: 84px; border: 12px solid var(--yellow); border-radius: 10px; flex: none; position: relative; }
+  .box::after { /* confident tick */
+    content: ""; position: absolute; left: 18px; top: -6px; width: 30px; height: 56px;
+    border: solid var(--pink); border-width: 0 16px 16px 0; transform: rotate(40deg);
+  }
+
+  .can { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); width: 540px; }
+  .foot { position: absolute; left: 180px; right: 180px; bottom: 120px; }
+</style>
+</head>
+<body>
+
+<!-- 01 HOOK -->
+<section class="slide">
+  <div class="sm">right.<br>we need a word<br>about your</div>
+  <div class="xl" style="margin-top:20px; font-size:280px">resolutions</div>
+</section>
+
+<!-- 02 THE PLAN -->
+<section class="slide">
+  <div class="t"><span class="pink">2027</span> me:</div>
+  <ul class="list">
+    <li><span class="box"></span>dry january</li>
+    <li><span class="box"></span>gym 5x a week</li>
+    <li><span class="box"></span>only “just the one”</li>
+    <li><span class="box"></span>in bed by 10</li>
+  </ul>
+  <div class="xs" style="margin-top:80px">written with total confidence<br>at 6pm on new year's eve</div>
+</section>
+
+<!-- 03 JAN 1 -->
+<section class="slide">
+  <div class="sm"><span class="pink">1 jan, 09:47</span></div>
+  <div class="card l"><img src="assets/couch.jpg" alt=""></div>
+  <div class="sm">the plan has left<br>the group chat.</div>
+</section>
+
+<!-- 04 WATER -->
+<section class="slide">
+  <div class="sm"><span class="strike">dry january</span></div>
+  <div class="card r"><img src="assets/wine.jpg" alt=""></div>
+  <div class="sm">a dry white.<br>in january.<br>close enough.</div>
+</section>
+
+<!-- 05 GYM -->
+<section class="slide">
+  <div class="sm"><span class="strike">gym 5x a week</span></div>
+  <div class="card l"><img src="assets/rain.jpg" alt=""></div>
+  <div class="sm">corner shop. twice.<br>in the rain.<br>that's an ironman.</div>
+</section>
+
+<!-- 06 TEQUILA -->
+<section class="slide">
+  <div class="sm"><span class="strike">only “just the one”</span></div>
+  <div class="card r"><img src="assets/pints.jpg" alt=""></div>
+  <div class="sm">it was never<br>just the one.</div>
+</section>
+
+<!-- 07 BED BY 10 -->
+<section class="slide">
+  <div class="sm"><span class="strike">in bed by 10</span></div>
+  <div class="card l"><img src="assets/kebab.jpg" alt=""></div>
+  <div class="sm">home by 10. <span class="pink">(am)</span><br>via the kebab shop.</div>
+</section>
+
+<!-- 08 BUT -->
+<section class="slide center">
+  <div style="font-size:620px; line-height:1;">but</div>
+</section>
+
+<!-- 09 NOT JUDGING -->
+<section class="slide">
+  <div class="t">we're not here<br>to judge.</div>
+  <div class="xs" style="margin-top:30px; font-size:84px">(we've all been there.)</div>
+  <div class="t" style="margin-top:90px">we're here<br>to <span class="pink">rescue.</span></div>
+</section>
+
+<!-- 10 PRODUCT -->
+<section class="slide" style="justify-content:flex-start; padding-top:240px">
+  <div class="t">new year.<br>same you.</div>
+  <div class="t pink" style="font-size:172px; margin-top:10px">less babalas.*</div>
+  <div class="xs" style="margin-top:40px; font-size:52px">*babalas (bah-buh-luss): south african for<br>“hangover”. you're welcome.</div>
+  <img class="can" src="assets/can.png" alt="babalas rescue+ can">
+</section>
+
+<!-- 11 CTA -->
+<section class="slide">
+  <div class="t">tag the mate<br>who's already<br>broken<br><span class="pink">dry january</span></div>
+  <div style="font-size:150px; margin-top:60px">👇</div>
+  <div class="xs foot">bounce back from your hangover</div>
+</section>
+
+</body>
+</html>
