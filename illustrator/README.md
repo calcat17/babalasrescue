@@ -4,11 +4,16 @@
 
 ![No-warping preview](preview-no-warping.png)
 
-Every line stays **perfectly straight, level and centred**, with normal letters. Nothing is bent, squashed or sliced. Each line is sized to fill the bottle's width at its height, so together the lines build the bottle.
+*Left: with the bottle silhouette shown behind (optional). Right: text only. Only the first three resolutions are real; the rest are sample filler.*
 
-1. In Illustrator, with your file open: **File → Scripts → Other Script…** → `BottleFit.jsx`.
-2. Check the lines in the window. Put the **shortest phrases first** (they become the neck), and split long ones over two rows ("LEAVE WHEN" / "DIE BOKKE ARE DONE").
-3. Click **Build bottle**. It goes on a new artboard and layer called *Bottle Fit*. Double-click any line to edit it.
+Every line stays **perfectly straight, level and centred**, with normal letters. Nothing is bent, squashed or sliced. Each line is sized to fill the width of **your bottle silhouette** (cap, collar, shoulders and rounded base) at its height, so together the lines build the bottle. The default style is **lowercase Century Gothic** (Bold or Regular).
+
+1. Make sure **Century Gothic** is activated (Creative Cloud → Fonts).
+2. In Illustrator, with your file open: **File → Scripts → Other Script…** → `BottleFit.jsx`.
+3. Check your resolutions in the window, one per line. Leave **"Automatically split long lines"** ticked. The script then breaks long resolutions over two rows only where needed, so the text reaches the bottle's edges. Untick it to keep your own line breaks exactly.
+4. Click **Build bottle**. It goes on a new artboard and layer called *Bottle Fit*. Double-click any line to edit it.
+
+If there's too much text to reach the edges, the script narrows the lines slightly and tells you. Combine or remove a few short lines and run it again.
 
 ---
 

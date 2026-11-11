@@ -3,10 +3,11 @@
  *  Run from Illustrator with your file open:
  *      File > Scripts > Other Script...  > choose BottleFit.jsx
  *
- *  Unlike Envelope Distort, nothing is bent or squashed. Every line stays perfectly
- *  straight, level and centred, with normal-looking letters. Each line is simply sized
- *  so it fills the bottle's width at its height, so the lines together form the bottle.
+ *  Every line stays perfectly straight, level and centred — nothing is bent, squashed
+ *  or sliced. Each line is sized so it fills the width of YOUR bottle silhouette
+ *  (cap, collar, shoulders, rounded base) at its height, so the lines form the bottle.
  *
+ *  Default style: lowercase, Century Gothic.
  *  Nothing in your existing artwork is changed: the result goes on a NEW artboard and a
  *  NEW layer called "Bottle Fit". All text stays live and editable.
  */
@@ -21,55 +22,55 @@
     var LAYER_NAME = "Bottle Fit";
 
     // ------------------------------------------------------------------ settings
-    var W = 380;                 // widest part of the bottle (pt)
-    var GAP_RATIO = 0.022;       // space between lines, as a fraction of W
-    var MIN_ASPECT = 2.2;        // bottle height / width limits
-    var MAX_ASPECT = 3.6;
+    var W = 400;                 // width of the bottle body (pt)
+    var GAP_RATIO = 0.012;       // normal space between lines, as a fraction of W
+    var PAD = 0.02;              // empty space inside the top of the cap / bottom of the base
 
-    // Right half of the bottle outline (same shape as BottleEnvelope.jsx).
-    // x = distance from centre as a fraction of full width (0.5 = widest), y = 0 top .. 1 base.
-    var BOTTLE = [
-        [[0.225, 0.000], [0.228, 0.010], [0.222, 0.020], [0.215, 0.025]],
-        [[0.215, 0.025], [0.210, 0.060], [0.215, 0.120], [0.225, 0.150]],
-        [[0.225, 0.150], [0.240, 0.220], [0.470, 0.300], [0.480, 0.420]],
-        [[0.480, 0.420], [0.490, 0.530], [0.430, 0.680], [0.415, 0.760]],
-        [[0.415, 0.760], [0.400, 0.830], [0.500, 0.870], [0.500, 0.930]],
-        [[0.500, 0.930], [0.500, 0.975], [0.475, 1.000], [0.440, 1.000]]
+    // Your bottle silhouette, traced from the image you sent: half-width of the bottle
+    // (fraction of the body width, 0.5 = full body) at 301 evenly spaced heights, top -> base.
+    var BOTTLE_ASPECT = 2.3798;   // height / width of your bottle silhouette
+    var HW = [
+        0.0546, 0.1831, 0.2213, 0.2377, 0.2459, 0.2514, 0.2568, 0.2596, 0.2596, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623,
+        0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623,
+        0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2623, 0.2650, 0.2650, 0.2650, 0.2650, 0.2650, 0.2459, 0.2814,
+        0.2923, 0.2923, 0.2923, 0.2923, 0.2842, 0.2240, 0.2240, 0.2240, 0.2240, 0.2240, 0.2240, 0.2240, 0.2240, 0.2240, 0.2240,
+        0.2240, 0.2240, 0.2240, 0.2268, 0.2322, 0.2404, 0.2514, 0.2623, 0.2705, 0.2814, 0.2896, 0.3005, 0.3115, 0.3224, 0.3333,
+        0.3443, 0.3552, 0.3634, 0.3716, 0.3825, 0.3934, 0.4044, 0.4126, 0.4235, 0.4344, 0.4426, 0.4508, 0.4590, 0.4617, 0.4699,
+        0.4754, 0.4781, 0.4836, 0.4863, 0.4918, 0.4918, 0.4945, 0.4973, 0.4973, 0.4973, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000, 0.5000,
+        0.5000, 0.4973, 0.4973, 0.4945, 0.4945, 0.4918, 0.4891, 0.4836, 0.4781, 0.4699, 0.4645, 0.4481, 0.4180, 0.3689, 0.2814,
+        0.1721
     ];
 
-    // ------------------------------------------------------ bottle profile table
-    function bez(p0, c1, c2, p1, t) {
-        var u = 1 - t;
-        return [u*u*u*p0[0] + 3*u*u*t*c1[0] + 3*u*t*t*c2[0] + t*t*t*p1[0],
-                u*u*u*p0[1] + 3*u*u*t*c1[1] + 3*u*t*t*c2[1] + t*t*t*p1[1]];
-    }
-    var PROFILE = [];
-    for (var sgi = 0; sgi < BOTTLE.length; sgi++) {
-        var sg = BOTTLE[sgi];
-        for (var si = 0; si < 120; si++) PROFILE.push(bez(sg[0], sg[1], sg[2], sg[3], si / 119));
-    }
-    PROFILE.sort(function (a, b) { return a[1] - b[1]; });
-
-    function halfwidth(t) {                 // fraction of full width, at height fraction t
+    function halfwidth(t) {
         if (t < 0) t = 0; if (t > 1) t = 1;
-        var lo = 0, hi = PROFILE.length - 1;
-        while (hi - lo > 1) { var m = (lo + hi) >> 1; if (PROFILE[m][1] <= t) lo = m; else hi = m; }
-        var a = PROFILE[lo], b = PROFILE[hi];
-        if (b[1] === a[1]) return Math.max(a[0], b[0]);
-        return a[0] + (b[0] - a[0]) * (t - a[1]) / (b[1] - a[1]);
+        var x = t * (HW.length - 1), i = Math.floor(x), f = x - i;
+        if (i >= HW.length - 1) return HW[HW.length - 1];
+        return HW[i] * (1 - f) + HW[i + 1] * f;
     }
     function minHalfwidth(t0, t1) {
-        var m = 1;
-        for (var i = 0; i <= 20; i++) m = Math.min(m, halfwidth(t0 + (t1 - t0) * i / 20));
+        var n = Math.max(2, Math.ceil((t1 - t0) * (HW.length - 1) * 2) + 2), m = 1;
+        for (var i = 0; i <= n; i++) m = Math.min(m, halfwidth(t0 + (t1 - t0) * i / n));
         return m;
     }
 
-    // stack lines (each given as ink height/width ratio) into a bottle of height BH
+    // stack rows (each given as row-height / ink-width at the same size) into the bottle
     function stack(aspects, BH, gap, k) {
-        var rows = [], y = 0;
+        var rows = [], y = PAD * BH;
         for (var i = 0; i < aspects.length; i++) {
             var w = 2 * halfwidth(y / BH) * W * k, h;
-            for (var it = 0; it < 30; it++) {
+            for (var it = 0; it < 40; it++) {
                 h = aspects[i] * w;
                 w = 2 * minHalfwidth(y / BH, (y + h) / BH) * W * k;
             }
@@ -80,29 +81,22 @@
         return { rows: rows, total: y - gap };
     }
 
-    function fit(aspects) {
-        var gap = W * GAP_RATIO, k = 1, lo = 1.5 * W, hi = 6 * W, i, BH;
-        for (i = 0; i < 60; i++) {           // find the bottle height the lines fill exactly
-            BH = (lo + hi) / 2;
-            if (stack(aspects, BH, gap, 1).total > BH) lo = BH; else hi = BH;
-        }
-        BH = hi;
-        if (BH > MAX_ASPECT * W) {            // lots of lines: shrink them a little
-            BH = MAX_ASPECT * W; lo = 0.2; hi = 1;
-            for (i = 0; i < 60; i++) {
-                k = (lo + hi) / 2;
-                if (stack(aspects, BH, gap, k).total > BH) hi = k; else lo = k;
-            }
-            k = lo;
-        } else if (BH < MIN_ASPECT * W) {     // few lines: open up the spacing a little
-            BH = MIN_ASPECT * W; lo = gap; hi = BH;
-            for (i = 0; i < 60; i++) {
+    function fit(aspects, BH) {
+        var usable = BH * (1 - 2 * PAD), gap = W * GAP_RATIO, lo, hi, i;
+        if (stack(aspects, BH, gap, 1).total <= usable) {       // spread spare space evenly
+            lo = gap; hi = BH;
+            for (i = 0; i < 50; i++) {
                 var g = (lo + hi) / 2;
-                if (stack(aspects, BH, g, 1).total > BH) hi = g; else lo = g;
+                if (stack(aspects, BH, g, 1).total > usable) hi = g; else lo = g;
             }
-            gap = lo;
+            return { k: 1, rows: stack(aspects, BH, lo, 1).rows };
         }
-        return { BH: BH, rows: stack(aspects, BH, gap, k).rows };
+        lo = 0.2; hi = 1;                                         // too much text: narrow lines
+        for (i = 0; i < 50; i++) {
+            var k = (lo + hi) / 2;
+            if (stack(aspects, BH, gap, k).total > usable) hi = k; else lo = k;
+        }
+        return { k: lo, rows: stack(aspects, BH, gap, lo).rows };
     }
 
     // ------------------------------------------------------------ collect text
@@ -146,51 +140,77 @@
     var srcFont = srcAttr.textFont;
     var srcColor = srcAttr.fillColor;
     if (!srcColor || srcColor.typename === "NoColor") srcColor = null;
-    function makeRed() {
+    function makeYellow() {
         if (doc.documentColorSpace === DocumentColorSpace.CMYK) {
-            var c = new CMYKColor(); c.cyan = 5; c.magenta = 100; c.yellow = 80; c.black = 15; return c;
+            var c = new CMYKColor(); c.cyan = 2; c.magenta = 2; c.yellow = 75; c.black = 0; return c;
         }
-        var r = new RGBColor(); r.red = 200; r.green = 16; r.blue = 46; return r;
+        var r = new RGBColor(); r.red = 252; r.green = 238; r.blue = 85; return r;
     }
-    function isBlack(c) {
-        if (!c) return true;
-        if (c.typename === "GrayColor") return c.gray > 90;
-        if (c.typename === "RGBColor") return c.red < 40 && c.green < 40 && c.blue < 40;
-        if (c.typename === "CMYKColor") return c.black > 85;
-        return false;
+    function makeBlack() {
+        if (doc.documentColorSpace === DocumentColorSpace.CMYK) {
+            var c = new CMYKColor(); c.cyan = 0; c.magenta = 0; c.yellow = 0; c.black = 100; return c;
+        }
+        var r = new RGBColor(); r.red = 0; r.green = 0; r.blue = 0; return r;
+    }
+    function findFont(names) {
+        for (var i = 0; i < names.length; i++) { try { return app.textFonts.getByName(names[i]); } catch (e) {} }
+        return null;
     }
 
     // ------------------------------------------------------------------ dialog
     var dlg = new Window("dialog", "Babalas Rescue – Bottle (no warping)");
     dlg.alignChildren = "fill";
-    dlg.add("statictext", undefined, "One line = one row. Shortest lines at the TOP (the neck) look best.");
-    dlg.add("statictext", undefined, "Tip: split long resolutions over two rows, e.g. \"LEAVE WHEN\" / \"DIE BOKKE ARE DONE\".");
+    dlg.add("statictext", undefined, "One resolution per line. Top lines go in the cap, bottom lines in the base.");
     var linesBox = dlg.add("edittext", undefined, lines.join("\n"), { multiline: true, scrolling: true });
-    linesBox.preferredSize = [440, 320];
-    dlg.add("statictext", undefined, "Title under the bottle:");
-    var titleBox = dlg.add("edittext", undefined, "NEW YEAR'S RESOLUTIONS");
+    linesBox.preferredSize = [460, 300];
+    var splitBox = dlg.add("checkbox", undefined,
+        "Automatically split long lines so the text fills the bottle edge to edge");
+    splitBox.value = true;
+    dlg.add("statictext", undefined, "   (untick to keep my line breaks exactly as typed above)");
+
+    var fg = dlg.add("group");
+    fg.add("statictext", undefined, "Century Gothic weight:");
+    var weightList = fg.add("dropdownlist", undefined, ["Bold", "Regular"]);
+    weightList.selection = 0;
+    var lowerBox = dlg.add("checkbox", undefined, "lowercase everything");
+    lowerBox.value = true;
+
+    dlg.add("statictext", undefined, "Title under the bottle (leave empty for none):");
+    var titleBox = dlg.add("edittext", undefined, "new year's resolutions");
     dlg.add("statictext", undefined, "Subtitle:");
-    var subBox = dlg.add("edittext", undefined, "Babalas Rescue · 2027");
-    var capsBox = dlg.add("checkbox", undefined, "ALL CAPS (recommended – no g/p/y tails, rows line up cleanly)");
-    capsBox.value = true;
-    var redBox = dlg.add("checkbox", undefined, "Use red instead of my text colour");
-    redBox.value = isBlack(srcColor);
-    var guideBox = dlg.add("checkbox", undefined, "Draw a thin bottle outline (guide)");
-    guideBox.value = false;
+    var subBox = dlg.add("edittext", undefined, "babalas rescue · 2027");
+
+    var cg = dlg.add("group");
+    cg.add("statictext", undefined, "Text colour:");
+    var colourList = cg.add("dropdownlist", undefined, ["My text colour", "Babalas yellow"]);
+    colourList.selection = srcColor ? 0 : 1;
+    var silBox = dlg.add("checkbox", undefined, "Put the bottle silhouette behind the text (you can recolour/delete it)");
+    silBox.value = false;
+
     var gb = dlg.add("group"); gb.alignment = "right";
     gb.add("button", undefined, "Cancel", { name: "cancel" });
     gb.add("button", undefined, "Build bottle", { name: "ok" });
     if (dlg.show() !== 1) return;
 
+    var LOWER = lowerBox.value;
     lines = [];
     var raw = linesBox.text.split(/[\r\n]+/);
     for (var r = 0; r < raw.length; r++) {
-        var tx = raw[r].replace(/^\s+|\s+$/g, "");
+        var tx = raw[r].replace(/^\s+|\s+$/g, "").replace(/\s+/g, " ");
+        if (LOWER) tx = tx.toLowerCase();
         if (tx.length) lines.push(tx);
     }
-    if (lines.length < 2) { alert("Please give me at least 2 lines."); return; }
-    var COLOR = (redBox.value || !srcColor) ? makeRed() : srcColor;
-    var CAPS = capsBox.value;
+    if (lines.length < 1) { alert("Please give me at least 1 line."); return; }
+
+    var bold = weightList.selection.index === 0;
+    var FONT = bold ? findFont(["CenturyGothic-Bold", "CenturyGothicPro-Bold", "CenturyGothic"])
+                    : findFont(["CenturyGothic", "CenturyGothicPro", "CenturyGothic-Bold"]);
+    if (!FONT) {
+        alert("Century Gothic isn't installed/activated on this computer, so I'll use your text's font (" +
+              srcFont.name + ") instead.\n\nTip: activate Century Gothic in Creative Cloud > Fonts, then run me again.");
+        FONT = srcFont;
+    }
+    var COLOR = (colourList.selection.index === 0 && srcColor) ? srcColor : makeYellow();
 
     // ------------------------------------------------------ artboard + layer
     var maxRight = -1e9, topMost = -1e9;
@@ -205,92 +225,123 @@
     var layer = doc.layers.add();
     layer.name = LAYER_NAME;
 
+    function styleText(tf, font, size, color) {
+        var ca = tf.textRange.characterAttributes;
+        ca.textFont = font; ca.size = size; ca.fillColor = color;
+        ca.tracking = 0; ca.horizontalScale = 100; ca.verticalScale = 100;
+        ca.capitalization = FontCapsOption.NORMALCAPS;
+    }
     function inkBounds(tf) {
         var d = tf.duplicate(), g = d.createOutlines(), bb = g.geometricBounds;
         g.remove();
         return bb;                       // [left, top, right, bottom]
     }
-    function styleText(tf, font, size, color, caps) {
-        var ca = tf.textRange.characterAttributes;
-        ca.textFont = font; ca.size = size; ca.fillColor = color;
-        ca.tracking = 0; ca.horizontalScale = 100; ca.verticalScale = 100;
-        ca.capitalization = caps ? FontCapsOption.ALLCAPS : FontCapsOption.NORMALCAPS;
+
+    // ------------------------------------- 1. measuring (at 100 pt)
+    var widthCache = {};
+    function inkWidth(str) {
+        if (widthCache.hasOwnProperty(str)) return widthCache[str];
+        var t = layer.textFrames.add(); t.contents = str; styleText(t, FONT, 100, COLOR);
+        var bb = inkBounds(t); t.remove();
+        return (widthCache[str] = bb[2] - bb[0]);
     }
-    function findFont(names, fallback) {
-        for (var i = 0; i < names.length; i++) { try { return app.textFonts.getByName(names[i]); } catch (e) {} }
-        return fallback;
+    // every row gets the same height box (tallest letters to lowest tails) so spacing is even
+    var ref = layer.textFrames.add(); ref.contents = "bdfhklgjpqy"; styleText(ref, FONT, 100, COLOR);
+    var rb = inkBounds(ref), baseY = ref.anchor[1];
+    var ASC = rb[1] - baseY, DESC = baseY - rb[3], ROWH = ASC + DESC;
+    ref.remove();
+
+    var BH = W * BOTTLE_ASPECT;
+    function aspectsOf(rowsTxt) {
+        var out = [];
+        for (var i = 0; i < rowsTxt.length; i++) out.push(ROWH / inkWidth(rowsTxt[i]));
+        return out;
     }
 
-    // ------------------------------------- 1. measure every line at 100 pt
-    var frs = [], aspects = [], inkW100 = [];
-    for (var i = 0; i < lines.length; i++) {
-        var tf = layer.textFrames.add();
-        tf.contents = lines[i];
-        styleText(tf, srcFont, 100, COLOR, CAPS);
-        var bb = inkBounds(tf);
-        frs.push(tf);
-        inkW100.push(bb[2] - bb[0]);
-        aspects.push((bb[1] - bb[3]) / (bb[2] - bb[0]));
+    // ------------------------------------- 2. automatic line breaks
+    function bestSplit(str) {
+        var w = str.split(" ");
+        if (w.length < 2) return null;
+        var best = null, bestW = 1e9;
+        for (var i = 1; i < w.length; i++) {
+            var a1 = w.slice(0, i).join(" "), a2 = w.slice(i).join(" ");
+            var m = Math.max(inkWidth(a1), inkWidth(a2));
+            if (m < bestW) { bestW = m; best = [a1, a2]; }
+        }
+        return best;
+    }
+    var rowsTxt = lines.slice(0);
+    if (splitBox.value) {
+        var usable = BH * (1 - 2 * PAD), gap0 = W * GAP_RATIO;
+        for (var guard = 0; guard < 60; guard++) {
+            if (stack(aspectsOf(rowsTxt), BH, gap0, 1).total >= usable) break;
+            var bi = -1, bw = -1;
+            for (var c = 0; c < rowsTxt.length; c++) {
+                if (rowsTxt[c].indexOf(" ") < 0) continue;
+                var cw = inkWidth(rowsTxt[c]);
+                if (cw > bw) { bw = cw; bi = c; }
+            }
+            if (bi < 0) break;
+            var sp = bestSplit(rowsTxt[bi]);
+            var trial = rowsTxt.slice(0, bi).concat(sp, rowsTxt.slice(bi + 1));
+            if (stack(aspectsOf(trial), BH, gap0, 1).total > usable * 1.04) break;
+            rowsTxt = trial;
+        }
     }
 
-    // ------------------------------------- 2. work out sizes + positions
-    var res = fit(aspects), BH = res.BH;
+    // ------------------------------------- 3. size + place every row
+    var res = fit(aspectsOf(rowsTxt), BH);
     var cx = abL + abW / 2;
     var top = abT - Math.max(120, (abH - BH) / 2 - 110);
 
-    var grp = layer.groupItems.add();
-    grp.name = "Resolutions bottle (straight text)";
-    for (var j = 0; j < frs.length; j++) {
-        var row = res.rows[j], t = frs[j];
-        t.textRange.characterAttributes.size = Math.min(1296, 100 * row.w / inkW100[j]);
-        var b2 = inkBounds(t);
-        t.translate(cx - (b2[0] + b2[2]) / 2, (top - row.y) - b2[1]);   // centred, exact row top
-        t.move(grp, ElementPlacement.PLACEATEND);
+    if (silBox.value) {                               // silhouette behind the text
+        var sil = layer.pathItems.add();
+        sil.name = "Bottle silhouette";
+        var pts = [], n = HW.length - 1, u;
+        for (u = 0; u <= n; u++) pts.push([cx + HW[u] * W, top - (u / n) * BH]);
+        for (u = n; u >= 0; u--) pts.push([cx - HW[u] * W, top - (u / n) * BH]);
+        sil.setEntirePath(pts);
+        sil.closed = true; sil.stroked = false; sil.filled = true; sil.fillColor = makeBlack();
     }
 
-    // ------------------------------------- 3. optional outline guide
-    if (guideBox.value) {
-        var path = layer.pathItems.add();
-        path.name = "Bottle outline (guide)";
-        var n = BOTTLE.length;
-        var anchorAt = function (k) { return k < n ? BOTTLE[k][0] : BOTTLE[n - 1][3]; };
-        var P = function (xy, sign) { return [cx + sign * xy[0] * W, top - xy[1] * BH]; };
-        var add = function (an, l, rr) {
-            var pp = path.pathPoints.add();
-            pp.anchor = an; pp.leftDirection = l; pp.rightDirection = rr; pp.pointType = PointType.CORNER;
-        };
-        for (var u = 0; u <= n; u++) {
-            var A = anchorAt(u);
-            add(P(A, 1), u > 0 ? P(BOTTLE[u - 1][2], 1) : P(A, 1), u < n ? P(BOTTLE[u][1], 1) : P(A, 1));
-        }
-        for (var v = n; v >= 0; v--) {
-            var B = anchorAt(v);
-            add(P(B, -1), v < n ? P(BOTTLE[v][1], -1) : P(B, -1), v > 0 ? P(BOTTLE[v - 1][2], -1) : P(B, -1));
-        }
-        path.closed = true; path.filled = false; path.stroked = true;
-        path.strokeColor = COLOR; path.strokeWidth = 0.5; path.opacity = 40;
+    var grp = layer.groupItems.add();
+    grp.name = "Resolutions bottle (straight text)";
+    for (var j = 0; j < rowsTxt.length; j++) {
+        var row = res.rows[j];
+        var t2 = layer.textFrames.add();
+        t2.contents = rowsTxt[j];
+        var size = Math.min(1296, 100 * row.w / inkWidth(rowsTxt[j]));
+        styleText(t2, FONT, size, COLOR);
+        var b2 = inkBounds(t2);
+        var wantBaseline = top - (row.y + ASC * size / 100);
+        t2.translate(cx - (b2[0] + b2[2]) / 2, wantBaseline - t2.anchor[1]);
+        t2.move(grp, ElementPlacement.PLACEATEND);
     }
 
     // ------------------------------------- 4. title + subtitle
     function centredText(str, font, size, topY) {
         if (!str.length) return null;
         var tf2 = layer.textFrames.add();
-        tf2.contents = str;
-        styleText(tf2, font, size, COLOR, false);
+        tf2.contents = LOWER ? str.toLowerCase() : str;
+        styleText(tf2, font, size, COLOR);
         tf2.textRange.paragraphAttributes.justification = Justification.CENTER;
         if (tf2.width > abW - 120) tf2.textRange.characterAttributes.size = size * (abW - 120) / tf2.width;
         tf2.left = cx - tf2.width / 2;
         tf2.top = topY;
         return tf2;
     }
-    var titleFont = findFont(["CinzelDecorative-Bold", "Cinzel-Bold", "TrajanPro3-Bold", "TrajanPro-Bold",
-                              "MinionPro-Bold", "Georgia-Bold", "TimesNewRomanPS-BoldMT"], srcFont);
-    var subFont = findFont(["MinionPro-It", "Georgia-Italic", "TimesNewRomanPS-ItalicMT"], srcFont);
-    var title = centredText(titleBox.text, titleFont, 64, top - BH - 60);
-    centredText(subBox.text, subFont, 36, title ? title.top - title.height - 6 : top - BH - 60);
+    var regFont = findFont(["CenturyGothic", "CenturyGothicPro"]) || FONT;
+    var title = centredText(titleBox.text, FONT, 60, top - BH - 55);
+    centredText(subBox.text, regFont, 36, title ? title.top - title.height - 8 : top - BH - 55);
 
     doc.selection = null;
-    alert("Done! See the new artboard \"Bottle Fit\".\n\n" +
-          "Every line is straight, unwarped live text – double-click any line to edit it.\n" +
-          "If you change the wording a lot, just run the script again for a fresh fit.");
+    var msg = "Done! See the new artboard \"Bottle Fit\".\n\n" +
+              "Every line is straight, unwarped live text – double-click any line to edit it.\n" +
+              "If you change the wording a lot, run the script again for a fresh fit.";
+    if (res.k < 0.97) {
+        msg += "\n\nNote: there's a bit too much text to reach the bottle's edges, so the lines were " +
+               "narrowed to " + Math.round(res.k * 100) + "% width. For a crisper silhouette, combine " +
+               "some short lines or remove a few.";
+    }
+    alert(msg);
 })();
