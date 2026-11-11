@@ -283,6 +283,13 @@
     // The envelope maps the block's bounding box onto the bottle's bounding box,
     // so the block must be sitting on the bottle area with the bottle ON TOP.
     block.translate(bottleL - block.geometricBounds[0], bottleT - block.geometricBounds[1]);
+    // Invisible spacer below the last line: the rounded base then curves through empty
+    // space instead of slicing the bottom row of letters.
+    var gbk = block.geometricBounds;
+    var pad = blockH * 0.05;
+    var spacer = layer.pathItems.rectangle(gbk[1], gbk[0], gbk[2] - gbk[0], (gbk[1] - gbk[3]) + pad);
+    spacer.filled = false; spacer.stroked = false; spacer.name = "spacer (invisible)";
+    spacer.move(block, ElementPlacement.PLACEATEND);
     bottle.zOrder(ZOrderMethod.BRINGTOFRONT);
     doc.selection = null;
     block.selected = true;
