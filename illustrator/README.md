@@ -1,4 +1,18 @@
-# Babalas Rescue – New Year's Resolutions bottle (Envelope Distort)
+# Babalas Rescue – New Year's Resolutions bottle
+
+## ⭐ Recommended: `BottleFit.jsx` (no warping at all)
+
+![No-warping preview](preview-no-warping.png)
+
+Every line stays **perfectly straight, level and centred**, with normal letters. Nothing is bent, squashed or sliced. Each line is sized to fill the bottle's width at its height, so together the lines build the bottle.
+
+1. In Illustrator, with your file open: **File → Scripts → Other Script…** → `BottleFit.jsx`.
+2. Check the lines in the window. Put the **shortest phrases first** (they become the neck), and split long ones over two rows ("LEAVE WHEN" / "DIE BOKKE ARE DONE").
+3. Click **Build bottle**. It goes on a new artboard and layer called *Bottle Fit*. Double-click any line to edit it.
+
+---
+
+## Alternative: `BottleEnvelope.jsx` (Envelope Distort look, letters get bent)
 
 ![Preview](preview-what-the-script-builds.png)
 
