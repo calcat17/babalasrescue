@@ -54,3 +54,15 @@ To change the wording later, select the bottle and choose **Object → Envelope 
 3. Stack the lines with small, even gaps (use **Distribute Spacing**) and **Group** them (Ctrl/Cmd+G).
 4. Draw the bottle with the Pen tool as **one closed path**, about the same width as the block and ~1.45× its height. Put it on top of the block.
 5. Select both and choose **Object → Envelope Distort → Make with Top Object**.
+
+---
+
+## Ready-made Illustrator file
+
+`Babalas-Rescue-New-Years-Resolutions-Bottle.ai` opens directly in Illustrator. It holds live, editable text in **Century Gothic Bold/Regular** (lowercase), already laid out in the bottle shape on a 1080 × 1920 artboard. The grey background is its own rectangle, so you can recolour or delete it.
+
+Only the first three resolutions are confirmed; the rest are placeholders. To rebuild it with the real list:
+
+```bash
+python3 illustrator/tools/make_ai.py out.ai "first resolution" "second resolution" ...
+```
