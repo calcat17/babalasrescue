@@ -1,6 +1,11 @@
 """Generate the yellow telephone-booth typographic poster as an outlined SVG.
 
-Usage: python3 make_booth.py <letters_font.woff2|ttf> <sign_font.woff2|ttf> <out.svg>
+Usage: python3 make_booth.py <letters_font> <sign_font> <out.svg> [ROWS] [WIDTHxHEIGHT]
+
+ROWS sets how the letters stack: rows split by "/", words by spaces.
+Default "HA/NG/IN RE/SC/UE". Example: "HA/NG/IN".
+Canvas defaults to 1200x1500.
+The booth is scaled to fill the canvas height, whatever the row count.
 """
 import sys
 from fontTools.ttLib import TTFont
@@ -9,9 +14,10 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.boundsPen import BoundsPen
 
 LETTER_FONT, SIGN_FONT, OUT = sys.argv[1:4]
+ROWS = sys.argv[4] if len(sys.argv) > 4 else "HA/NG/IN RE/SC/UE"
 
 # ---- design settings -------------------------------------------------------
-W, H = 1200, 1500
+W, H = map(int, (sys.argv[5] if len(sys.argv) > 5 else "1200x1500").split("x"))
 BG = "#463B52"            # muted aubergine, like the reference
 YELLOW = "#F7C51E"        # booth / letters
 YELLOW_LIGHT = "#FFD951"  # roof dome
@@ -20,7 +26,7 @@ EMBLEM = "#B5740A"        # emblem in the dome
 PANEL = "#FFFBEA"         # sign panel
 INK = "#1E1A22"           # sign text
 
-WORDS = ["HANGIN", "RESCUE"]   # each split into rows of 2 letters
+FILL = 0.82                    # booth height as a share of canvas height
 SIGN_TEXT = "HOTLINE"
 
 BLOCK_W = 350                  # width of the letter stack
@@ -82,8 +88,10 @@ def text_path(font, text, cx, cy, cap_h, tracking=0.06):
 letters = load(LETTER_FONT)
 sign = load(SIGN_FONT)
 
-rows = [w[i:i + 2] for w in WORDS for i in range(0, len(w), 2)]
-rows_per_word = [len(range(0, len(w), 2)) for w in WORDS]
+WORD_ROWS = [w.split("/") for w in ROWS.split()]
+WORDS = ["".join(r) for r in WORD_ROWS]
+rows = [r for w in WORD_ROWS for r in w]
+rows_per_word = [len(w) for w in WORD_ROWS]
 stack_h = len(rows) * ROW_H + (len(rows) - len(WORDS)) * ROW_GAP + (len(WORDS) - 1) * WORD_GAP
 
 # vertical layout, top to bottom
@@ -91,7 +99,8 @@ DOME_H, LEDGE_H, ROOF_GAP = 95, 26, 14
 SIGN_H, SIGN_GAP = 70, 16
 BASE_GAP, BASE_H = 16, 28
 total_h = DOME_H + LEDGE_H + ROOF_GAP + SIGN_H + SIGN_GAP + stack_h + BASE_GAP + BASE_H
-top = (H - total_h) / 2
+top = 0
+SCALE = H * FILL / total_h
 
 x0 = CX - BLOCK_W / 2
 roof_w = BLOCK_W + 30
@@ -158,6 +167,8 @@ parts.append(f'<rect x="{CX - roof_w / 2}" y="{y + BASE_H - 7:.1f}" width="{roof
 
 svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n'
        f'<title>{" ".join(WORDS)} telephone booth</title>\n'
-       f'<rect width="{W}" height="{H}" fill="{BG}"/>\n' + "\n".join(parts) + "\n</svg>\n")
+       f'<rect width="{W}" height="{H}" fill="{BG}"/>\n'
+       f'<g transform="translate({CX * (1 - SCALE):.2f} {(H - total_h * SCALE) / 2:.2f}) scale({SCALE:.4f})">\n'
+       + "\n".join(parts) + "\n</g>\n</svg>\n")
 open(OUT, "w").write(svg)
-print("wrote", OUT, "stack_h", stack_h, "top", round(top))
+print("wrote", OUT, "rows", rows, "scale", round(SCALE, 3))
