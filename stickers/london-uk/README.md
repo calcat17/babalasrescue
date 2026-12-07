@@ -1,31 +1,45 @@
-# Babalas Rescue+ London sticker pack (UK)
+# Hangin' Rescue+ London sticker pack (UK)
 
-A die-cut sticker set in the travel-sticker style (boarding pass, passport stamp, luggage tags),
-built in Babalas Rescue+ brand colours with London icons, for the UK launch.
+A die-cut sticker set in the travel-sticker style (boarding pass, passport stamp, luggage tags)
+for **hangin' rescue+** in the UK, with London icons.
 
-![sticker sheet](export/babalas-london-sticker-sheet.png)
+![sticker sheet](export/hangin-rescue-london-sticker-sheet.png)
 
 | File | What it is |
 |---|---|
-| `export/babalas-london-sticker-sheet.png` | Composed sheet, 4000×4000, for social posts and mock-ups |
+| `export/hangin-rescue-london-sticker-sheet.png` | Composed sheet, 4000×4000, for social posts and mock-ups |
 | `export/individual/*.png` | Each sticker on its own with a white die-cut border and a transparent background (3× scale), ready for a sticker printer |
+
+## Brand source
+
+Taken from the **Hangin Resue** folder on the shared drive. The Brand Guide folders there are empty, so the
+brand was read off the finished designs (Father's Day, Monopoly, Big Ben, London Town, the December carousel):
+
+- Colours: cyan `#00ACEF`, yellow `#FDEE11`, magenta `#F6009D`, white; black for small print.
+- Wordmark: **hangin'** bold + **rescue+** light, lowercase, geometric sans (Futura / Century Gothic).
+- Line: *we won't leave you hangin'*. Icon: the climber hanging off the cliff.
+- Product: the yellow 13.4 g sachet, caffeine free (`assets/sachet-cutout.png` is cut out of the London Town artwork).
+
+No logo file was in the folder, so the wordmark is set in Jost (open-licence Futura stand-in) to match the packs.
+If you have the official logo file (AI/SVG/PNG), drop it in and it can replace the typed version.
 
 ## The stickers
 
 | File | Sticker |
 |---|---|
-| `boarding-pass` | JNB → LHR boarding pass. Passenger: the morning after · Seat: 1A near the loo · Arriving at: bounce back |
-| `london-stamp` | Round passport stamp: "London • we won't leave you hangin'", the climber hanging off Big Ben |
+| `boarding-pass` | From last night to london, PUB → LDN. Passenger: the morning after · Seat: 1A near the loo · Arriving at: bounce back |
+| `london-stamp` | Round stamp: "London • we won't leave you hangin'", the climber hanging off Big Ben |
 | `hangin-at-big-ben` | The climber hanging off the Big Ben clock tower |
-| `rescue-phone-box` | Phone box in Hangover Pink, "RESCUE+ · 24hr hangover line" |
+| `hangin-logo` | Climber + hangin' rescue+ + tagline |
+| `hangin-sachet` | The sachet |
+| `rescue-phone-box` | Magenta phone box, "RESCUE+ · 24hr hangover line" |
 | `night-bus` | Yellow double-decker on route N2AM, home via the kebab shop |
 | `proper-brew` | Cup of tea with a "+" tea bag |
-| `union-heart` | Union flag heart in brand blue, yellow and white |
+| `union-heart` | Union flag heart in cyan, magenta and white |
 | `rain-cloud` | "it's raining. you're hangin'." |
-| `ticket-sofa`, `ticket-noon` | Luggage tags: LHR → SOFA, GATE 2 · NOON |
+| `recovery-station` | London street sign: City of Hangin', Recovery Station, SW1 |
 | `mind-the-hangover` | Platform-style sign |
-| `babalas-logo` | Yellow-on-blue logo sticker |
-| `rescue-can` | The 300 ml can |
+| `ticket-sofa`, `ticket-noon` | Luggage tags: LHR → SOFA, GATE 2 · NOON |
 
 ## Editing
 
@@ -36,9 +50,5 @@ python3 build.py   # writes sheet.html and singles.html
 node render.js     # exports the PNGs (needs Playwright)
 ```
 
-Brand rules followed: yellow on blue only for the logo and large type, small text in Night `#0B2A40`,
-pink used as an accent only, and logo files used as artwork rather than retyped. The boarding pass carries "18+ · We support responsible drinking".
-
-Notes: the barcodes are decorative and won't scan. The phone box is pink because the brand has no red.
-For print, check the brand guide's open item on CMYK/Pantone values with the client first; these PNGs are RGB.
+Barcodes are decorative and won't scan. PNGs are RGB: check print colours with the printer.
 Fonts: Jost and Montserrat (OFL), see `assets/fonts/LICENSE`.

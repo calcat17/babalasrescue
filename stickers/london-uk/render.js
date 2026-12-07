@@ -1,5 +1,5 @@
 // Renders the sticker pack to PNG.  Usage: python3 build.py && node render.js
-// export/babalas-london-sticker-sheet.png  - composed sheet (4000x4000)
+// export/hangin-rescue-london-sticker-sheet.png  - composed sheet (4000x4000)
 // export/individual/<name>.png              - each die-cut sticker, transparent, 3x
 const { chromium } = require('playwright');
 const path = require('path');
@@ -16,7 +16,7 @@ const path = require('path');
   let page = await browser.newPage({ viewport: { width: 2000, height: 2000 }, deviceScaleFactor: 2 });
   await page.goto(url('sheet.html'));
   await ready(page);
-  await page.locator('#sheet').screenshot({ path: path.join(__dirname, 'export/babalas-london-sticker-sheet.png') });
+  await page.locator('#sheet').screenshot({ path: path.join(__dirname, 'export/hangin-rescue-london-sticker-sheet.png') });
   await page.close();
 
   page = await browser.newPage({ viewport: { width: 2060, height: 1200 }, deviceScaleFactor: 3 });
